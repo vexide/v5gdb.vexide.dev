@@ -26,9 +26,9 @@ async fn main(peripherals: Peripherals) {
 ```
 
 > [!TIP]
-> Your program should only install a debugger if you plan to debug it. When a debugger is installed,
+> Your program should only `install` a debugger if you plan to actually debug it with GDB. When a debugger is installed,
 > v5gdb changes the formatting of `print`s and serial writes so it can tell them apart from its debugger
-> protocol.
+> messages, which might make them seem confusing or hard to read.
 
 Finally, if you've enabled Link Time Optimization for the build profile you plan to debug in, you will need to disable it. `v5gdb` does not support debugging programs that have LTO enabled.
 
@@ -72,7 +72,7 @@ Upload your program (do not use `--release`):
 cargo v5 upload
 ```
 
-When your program reaches the breakpoint, it will pause execution. At this point, you can now start the debug console by running the following command in your terminal. You cannot run `cargo-v5` and the debug console at the same time.
+When your program reaches the breakpoint, it will pause execution. At this point, you can now start the debug console by running the `v5gdb` command in your terminal.
 
 You will need to specify the path name of the executable ELF file you are running on the V5. Generally, this path is of the form:
 
@@ -80,15 +80,18 @@ You will need to specify the path name of the executable ELF file you are runnin
 
 ```shell
 $ v5gdb ./target/armv7a-vex-v5/debug/my_program
-v5gdb ./Developer/v5gdb/target/armv7a-vex-v5/debug/examples/basic
+
 GNU gdb (GDB) 16.3
 Copyright (C) 2024 Free Software Foundation, Inc.
-Reading symbols from ./Developer/v5gdb/target/armv7a-vex-v5/debug/examples/basic...
+Reading symbols from ./target/armv7a-vex-v5/debug/my_program...
 Remote debugging using :35537
 0x0383435c in v5gdb::breakpoint () at src/lib.rs:70
 70              asm!("bkpt", options(nostack, nomem, preserves_flags));
 (gdb)
 ```
+
+> [!TIP]
+> You cannot run `v5gdb` at the same time as commands like `pros`, `cargo v5`, or `vexcom`.
 
 After entering the debug console, type `finish` to exit the `breakpoint` function. You are now free to debug your program.
 
