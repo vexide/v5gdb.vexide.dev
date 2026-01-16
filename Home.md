@@ -4,7 +4,7 @@ Welcome to the v5gdb user manual! This guide will help you set up a debugger for
 
 v5gdb is alpha software, so details are subject to change. Currently, v5gdb only supports Rust (e.g. vexide) programs, but it is being developed in a framework-independent way that will allow us to add support for C/C++ (e.g. PROS and VEXcode) later.
 
-Additionally, v5gdb is currently only compatible the following Git release of vexide:
+Additionally, v5gdb is currently only compatible with the following Git release of vexide:
 
 ```toml
 [dependencies.vexide]
