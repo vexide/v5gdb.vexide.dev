@@ -17,7 +17,7 @@ To enable debugging support, add the following line somewhere in your program, p
 ```rs
 use v5gdb::{debugger::V5Debugger, transport::StdioTransport};
 
-#[vexide::main(banner(enabled = false)]
+#[vexide::main(banner(enabled = false))]
 async fn main(peripherals: Peripherals) {
     v5gdb::install(V5Debugger::new(StdioTransport::new()));
     
