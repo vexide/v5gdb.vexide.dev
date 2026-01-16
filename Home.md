@@ -12,12 +12,12 @@ Start by adding v5gdb to your project.
 cargo add --git https://github.com/vexide/v5gdb v5gdb
 ```
 
-To enable debugging support, add the following line somewhere in your program, preferably near the beginning.
+To enable debugging support, add the following line somewhere in your program, preferably near the beginning. Currently you'll need to also disable the vexide banner since this is currently causing some issues with the debug console.
 
 ```rs
 use v5gdb::{debugger::V5Debugger, transport::StdioTransport};
 
-#[vexide::main]
+#[vexide::main(banner(enabled = false)]
 async fn main(peripherals: Peripherals) {
     v5gdb::install(V5Debugger::new(StdioTransport::new()));
     
