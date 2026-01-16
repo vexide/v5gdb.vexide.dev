@@ -107,7 +107,7 @@ Here are some common GDB commands you may find helpful:
 
 - `layout src` will show you what code is currently running.
   After running the above command, focus cmd will let you use the up and down arrow keys to quickly select a previous command.
-- `break fib` will set a breakpoint on a function named "fib".
+- `break fib` will set a breakpoint on a function named "fib", and `break main.rs:15` will put a breakpoint on line 15 of `main.rs`.
 - `step` will step execution forward by an single line of code.
 - `monitor help` will show the special commands specific to the vexide debugger. These are mostly for debugging the debugger itself.
 - `cont` will exit the debug console and continue execution as normal. The debug console session will resume if a breakpoint is hit.
