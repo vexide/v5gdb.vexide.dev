@@ -7,3 +7,7 @@ v5gdb is alpha software, so details are subject to change. Currently, v5gdb only
 ## Getting Started
 
 If you're new to v5gdb, please read our [installation and setup guide for Rust projects](Installation-and-setup-(Rust)).
+
+## Support
+
+If you have questions about v5gdb, please send us feedback in our [discord server](https://discord.gg/d4uazRf2Nh).
