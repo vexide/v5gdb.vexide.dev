@@ -10,9 +10,7 @@ If you're new to v5gdb, please read our [installation and setup guide for Rust p
 
 Here are some common GDB commands you may find helpful:
 
-- `layout src` will show you what code is currently running.
-
-  After running the above command, focus cmd will let you use the up and down arrow keys to quickly select a previous command.
+- `layout src` will show you what code is currently running. After running the above command, `focus cmd` will let you use the up and down arrow keys to quickly select a previous command.
 - `break fib` will set a breakpoint on a function named "fib", and `break main.rs:15` will put a breakpoint on line 15 of `main.rs`.
 - `step` will step execution forward by an single line of code.
 - `next` will step execution forward by an single line of code, and "jump over" function calls.
