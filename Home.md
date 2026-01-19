@@ -42,12 +42,15 @@ Finally, if you've enabled Link Time Optimization for the build profile you plan
 
 ## Debugger setup
 
-You'll need to install a version of GDB that supports the `armv7` architecture.
+You'll need to install some system dependencies.
 
-| Platform | Command            |
-|----------|--------------------|
-| macOS    | `brew install gdb` |
-| (Other)  | Unclear; let us know what works for you |
+| Platform                                     | Command                                                |
+|----------------------------------------------|--------------------------------------------------------|
+| macOS                                        | `brew install gdb`                                     |
+| Ubuntu                                       | `apt install gdb-multiarch gcc pkg-config libudev-dev` |
+| Fedora                                       | `dnf install gdb gcc systemd-devel`                    |
+| Windows, via [msys2](https://www.msys2.org/) | `pacman -S mingw-w64-ucrt-x86_64-gdb`                  |
+| (Other)                                      | Let us know what works for you                         |
 
 Additionally, install the `v5gdb` command line interface. This is a support program that helps GDB connect to your VEX V5 brain.
 
