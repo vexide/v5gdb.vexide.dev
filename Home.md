@@ -52,6 +52,10 @@ Override the current competition system by specifying `none` for disconnected, `
 
 Remove any overrides that you have set by specifying `real`.
 
+### Motor control
+
+You can use the `monitor stop` command to quickly stop all motors attached to your robot.
+
 ## Support
 
 If you have questions about v5gdb, please send us feedback in our [discord server](https://discord.gg/d4uazRf2Nh).
