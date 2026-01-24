@@ -8,6 +8,8 @@ v5gdb is alpha software, so details are subject to change. Currently, v5gdb only
 
 If you're new to v5gdb, please read our [installation and setup guide for Rust projects](Installation-and-setup-(Rust)).
 
+If you'd like to try our *experimental* C++ support, there's an [installation and setup guide for C++ projects](Installation-and-setup-(Cpp)) too.
+
 Here are some common GDB commands you may find helpful:
 
 - `layout src` will show you what code is currently running. After running the above command, `focus cmd` will let you use the up and down arrow keys to quickly select a previous command.
