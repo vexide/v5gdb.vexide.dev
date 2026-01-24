@@ -4,6 +4,30 @@ This chapter discusses how to add v5gdb to a C++ project using PROS.
 > By default, PROS uses the `.bss` section as the stack. This will corrupt v5gdb's memory. Until they fix this,
 > you must edit the PROS linker script to set a dedicated stack.
 >
+> Here is an example modification to `v5-common.ld` that may work for you:
+>
+> ```diff
+>  /* Generate Stack and Heap definitions */
+>
+> + .stack (NOLOAD) : {
+> +    . = ALIGN(16);
+> +    __stack_start = .;
+> +    . = ORIGIN(HEAP);
+> +    __stack = .;
+> +    __stack_end = .;
+> + } > RAM
+>
+>  .heap (NOLOAD) : {
+>     . = ALIGN(16);
+>     _heap = .;
+>     HeapBase = .;
+>     _heap_start = .;
+>     . += _HEAP_SIZE;
+>     _heap_end = .;
+>     HeapLimit = .;
+>  } > HEAP
+> ```
+>
 > Additionally, v5gdb has not been well-tested with PROS's preemptive multitasking architecture.
 
 
