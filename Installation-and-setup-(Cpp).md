@@ -84,7 +84,7 @@ Install GDB using one of the following commands:
 
 To enter the debug console, place a manual breakpoint somewhere in your code. This is the only breakpoint you will have to place at build-time.
 
-```rs
+```cpp
 #include "v5gdb.h"
 
 void initialize() {
