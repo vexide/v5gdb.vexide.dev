@@ -115,15 +115,18 @@ When your program reaches the breakpoint, it will pause execution. At this point
 
 You will need to specify the path name of the executable ELF file you are running on the V5. Generally, this path is of the form:
 
-- `./bin/hot.package.elf`,
+- `./bin/hot.package.elf` and `./bin/cold.package.elf`,
 - or `./bin/monolith.elf`.
 
 ```shell
-$ v5gdb ./bin/monolith.elf
+$ v5gdb ./bin/hot.package.elf ./bin/cold.package.elf
 
 GNU gdb (GDB) 16.3
 Copyright (C) 2024 Free Software Foundation, Inc.
-Reading symbols from ./bin/monolith.elf...
+Reading symbols from ./bin/hot.package.elf...
+add symbol table from file "./bin/cold.package.elf"
+(y or n) y
+Reading symbols from ./bin/cold.package.elf...
 Remote debugging using :35537
 initialize () at src/main.cpp:19
 19              printf("Hello world\n");
