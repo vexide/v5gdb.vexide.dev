@@ -88,7 +88,7 @@ async fn main(p: Peripherals) {
 ```
 
 ```cpp
-// In C++, v5gdb transports are not allowed to be destructed.
+// In C++, custom (user-made) transports are not allowed to be destructed.
 // This means they cannot be block-scope.
 SmartPortTransport transport(pros::Serial(1, 921600));
 
@@ -96,3 +96,5 @@ void initialize() {
 	v5gdb::install(transport);
 }
 ```
+
+The debugger will now run your callbacks to send and receive data. Generally, breakpoints will not be enabled when user transports are called, but it's probably a good idea to separate your transport code from the code you're trying to debug.
