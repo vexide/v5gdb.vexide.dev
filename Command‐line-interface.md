@@ -2,7 +2,7 @@ v5gdb has a command line interface that can decode messages received from the de
 
 ## Usage
 
-The arguments to v5gdb are the ELF files that describe the program which is currently running on the brain. All frameworks for the VEX V5 output these files as part of their build process, but they are placed in varying locations. See the Getting Started guide for your framework for more information
+The arguments to v5gdb are the ELF files that describe the program which is currently running on the brain. All frameworks for the VEX V5 output these files as part of their build process, but they are placed in varying locations. See the Getting Started guide for your framework for more information.
 
 Example usage:
 
