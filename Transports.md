@@ -20,6 +20,8 @@ The user serial data in the body of a packet is left completely unprocessed, so 
 
 At this time, PC-to-brain data is not COBS-encoded. All data sent to the brain is assumed to be part of the debugger channel.
 
+This repository contains the `v5gdb` command line tool (in ./cli/) which implements this protocol.
+
 ## Custom Transport
 
 You can create and use a custom transport method by implementing the `Connection`/`ConnectionExt` traits from the `gdbstub` crate (Rust) or by sub-classing `v5gdb::Transport` (C++).
