@@ -38,7 +38,7 @@ You will need to separately compile the v5gdb library before you can use it in y
 Additionally, install the `v5gdb` command line interface using the command below. This is a support program that helps GDB connect to your VEX V5 brain.
 
 ```
-cargo install --git=https://github.com/vexide/v5gdb v5gdb-cli
+cargo install --git=https://github.com/vexide/v5gdb v5gdb-cli --branch=feat/staticlib
 ```
 
 Now, clone the v5gdb repository and build the library for inclusion in your C++ program:
@@ -46,6 +46,7 @@ Now, clone the v5gdb repository and build the library for inclusion in your C++ 
 ```
 git clone https://github.com/vexide/v5gdb
 cd v5gdb
+git checkout feat/staticlib
 cargo build --target=armv7a-vex-v5 -p=v5gdb-ffi -r
 ```
 
