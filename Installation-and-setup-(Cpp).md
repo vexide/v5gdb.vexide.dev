@@ -46,7 +46,6 @@ Now, clone the v5gdb repository and build the library for inclusion in your C++ 
 ```
 git clone https://github.com/vexide/v5gdb
 cd v5gdb
-git checkout feat/staticlib
 cargo build --target=armv7a-vex-v5 -p=v5gdb-ffi -r
 ```
 
