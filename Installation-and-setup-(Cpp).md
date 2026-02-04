@@ -46,7 +46,7 @@ Now, clone the v5gdb repository and build the library for inclusion in your C++ 
 ```
 git clone https://github.com/vexide/v5gdb
 cd v5gdb
-cargo xtask build pros
+cargo xtask build pros --release
 ```
 
 After building, copy the file `./target/armv7a-vex-v5/release/libv5gdb.a` into the `firmware` directory of your PROS project. Also, copy the file `./ffi/v5gdb.h` into the `include` directory of your PROS project.
