@@ -58,6 +58,10 @@ Remove any overrides that you have set by specifying `real`.
 
 You can use the `monitor stop` command to quickly stop all motors attached to your robot.
 
+## Internal documentation
+
+[Click here to view the v5gdb internal documentation.](https://internals.vexide.dev/technical/debugger)
+
 ## Support
 
 If you have questions about v5gdb, please send us feedback in our [discord server](https://discord.gg/d4uazRf2Nh).
