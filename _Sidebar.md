@@ -1,1 +1,0 @@
-[Click here to view the v5gdb internal documentation.](https://internals.vexide.dev/technical/debugger)
