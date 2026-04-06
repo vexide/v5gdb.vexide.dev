@@ -33,4 +33,4 @@ $ gdb
 (gdb) target remote :35537
 ```
 
-You may have noticed that the above example doesn't provide any extra value compared to just running `v5gdb` normally. Instead, you might find it more useful to use TCP Server mode to integrate v5gdb with your IDE or code editor to set up graphical debugging.
+You may have noticed that the above example has the same effect as just running `v5gdb` normally. However, you might find it more useful to use TCP Server mode to integrate v5gdb with your IDE or code editor to set up graphical debugging.
