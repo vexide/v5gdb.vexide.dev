@@ -2,13 +2,13 @@ Welcome to the v5gdb user manual! This guide will help you set up a debugger for
 
 ## Disclaimer
 
-v5gdb is alpha software, so details are subject to change. Currently, v5gdb only supports Rust (e.g. vexide) programs, but it is being developed in a framework-independent way that will allow us to add support for C/C++ (e.g. PROS and VEXcode) later.
+v5gdb is alpha software, so details are subject to change. Currently, v5gdb only supports Rust (vexide framework) and C++ (PROS framework) programs, but it is being developed in a framework-independent way that will allow us to add support for C++ (VEXcode framework) later.
 
 ## Getting Started
 
 If you're new to v5gdb, please read our [installation and setup guide for Rust projects](Installation-and-setup-(Rust)).
 
-If you'd like to try our *experimental* C++ support, there's an [installation and setup guide for C++ projects](Installation-and-setup-(Cpp)) too.
+If you use the PROS framework, there's an [installation and setup guide for C++ (PROS) projects](Installation-and-setup-(Cpp)) too.
 
 Here are some common GDB commands you may find helpful:
 
