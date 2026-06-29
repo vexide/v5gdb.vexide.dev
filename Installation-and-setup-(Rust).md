@@ -10,6 +10,8 @@ This chapter discusses how to add v5gdb to your existing Rust project, assuming 
 > branch = "main"
 > git = "https://github.com/vexide/vexide.git"
 > ```
+>
+> If you have trouble compiling, make sure your rust-toolchain.toml matches the [one from vexide](https://github.com/vexide/vexide/blob/main/rust-toolchain.toml).
 
 ## Project setup
 
