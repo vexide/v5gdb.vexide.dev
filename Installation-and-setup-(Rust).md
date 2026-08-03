@@ -1,17 +1,7 @@
 This chapter discusses how to add v5gdb to your existing Rust project, assuming you use the vexide runtime.
 
 > [!IMPORTANT]
-> v5gdb is currently only compatible with the main branch of vexide, which has some unreleased bug fixes. Use the following
-> dependency spec in `Cargo.toml`.
->
-> ```toml
-> [dependencies.vexide]
-> version = "0.8.0"
-> branch = "main"
-> git = "https://github.com/vexide/vexide.git"
-> ```
->
-> If you have trouble compiling, make sure your rust-toolchain.toml matches the [one from vexide](https://github.com/vexide/vexide/blob/main/rust-toolchain.toml).
+> v5gdb is compatible with vexide v0.9.0-alpha.1 or later.
 
 ## Project setup
 
