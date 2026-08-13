@@ -8,7 +8,7 @@ This chapter discusses how to add v5gdb to your existing Rust project, assuming 
 Start by adding v5gdb to your project.
 
 ```shell
-cargo add --git https://github.com/vexide/v5gdb v5gdb
+cargo add v5gdb
 ```
 
 To enable debugging support, add the following line somewhere in your program, preferably near the beginning.
@@ -23,9 +23,6 @@ async fn main(peripherals: Peripherals) {
     // ...rest...
 }
 ```
-
-It's okay to install a debugger even if you aren't sure whether you'll be using v5gdb - the debugger's features only activate
-when you first hit a breakpoint. 
 
 If you've enabled Link Time Optimization for the build profile you plan to debug in, you will need to disable it. `v5gdb` does not support debugging programs that have LTO enabled.
 
