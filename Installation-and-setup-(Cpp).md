@@ -47,7 +47,7 @@ cd v5gdb
 cargo xtask build pros --release
 ```
 
-After building, copy the file `./target/armv7a-vex-v5/release/libv5gdb.a` into the `firmware` directory of your PROS project. Also, copy the file `./ffi/v5gdb.h` into the `include` directory of your PROS project.
+After building, follow the displayed instructions to register v5gdb with PROS and add it to your project.
 
 ## Project setup
 
@@ -57,7 +57,7 @@ To enable debugging support, add the following lines to your `initialize` functi
 #include "v5gdb.h"
 
 void initialize() {
-	v5gdb::install(v5gdb::StdioTransport());
+	v5gdb::install();
     // ...rest...
 }
 ```
@@ -85,7 +85,7 @@ To enter the debug console, place a manual breakpoint somewhere in your code. Th
 #include "v5gdb.h"
 
 void initialize() {
-	v5gdb::install(v5gdb::StdioTransport());
+	v5gdb::install();
 
     // ...setup...
 
