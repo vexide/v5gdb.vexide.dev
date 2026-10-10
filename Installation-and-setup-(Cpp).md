@@ -70,7 +70,6 @@ Install GDB using one of the following commands:
 
 | Platform                                     | Command                                                |
 |----------------------------------------------|--------------------------------------------------------|
-| CLion IDE (any platform)                     | (None, it's built-in!)                                 |
 | macOS                                        | `brew install gdb`                                     |
 | Ubuntu                                       | `apt install gdb-multiarch` |
 | Fedora                                       | `dnf install gdb`                    |
