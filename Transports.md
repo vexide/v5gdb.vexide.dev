@@ -4,7 +4,7 @@ When you use GDB to debug a V5 brain, it has to connect to the *v5gdb debug serv
 
 ## Stdio Transport (USB Serial)
 
-In the `StdioTransport` configuration, v5gdb will reconfigure the brain's USB Serial connection so that both user serial writes (via `printf` or `std::io::stdout`) and debugger IO share the same communication method. All data sent from the brain is given extra framing so that a tool running on the user's PC can differentiate between user IO and debugger IO. This process is completely transparent to user code; no additional configuration is required for user serial writes to be formatted correctly.
+In the `StdioTransport` configuration, v5gdb will reconfigure the brain's USB Serial connection so that both user serial writes (via `printf` or `std::io::stdout`) and debugger IO share the same communication stream. All data sent from the brain is given extra framing so that a tool running on the user's PC can differentiate between user IO and debugger IO. This process is completely transparent to user code; no additional configuration is required for user serial writes to be formatted correctly.
 
 This transport method encodes serial output using the following protocol:
 
@@ -54,28 +54,24 @@ impl ConnectionExt for SmartPortTransport {
 
 class SmartPortTransport : public v5gdb::Transport {
 public:
-    explicit SmartPortTransport(pros::Serial&& serial) : serial(serial) {}
+    SmartPortTransport(pros::Serial&& serial) : serial(serial) {}
 
-    std::expected<std::monostate, char const *>
-    write(std::span<uint8_t const> buffer) noexcept override;
+    v5gdb::Result<void> write(std::span<uint8_t const> buffer) noexcept override;
     // ...
 
 private:
     pros::Serial serial;
 };
 
-std::expected<std::monostate, char const *> SmartPortTransport::write(
-    std::span<uint8_t const> buffer
-) noexcept {
-    auto data = const_cast<uint8_t *>(buffer.data());
-    int written = serial.write(data, buffer.size());
+v5gdb::Result<void> SmartPortTransport::write(std::span<uint8_t const> buffer) noexcept {
+    int written = serial.write(const_cast<uint8_t *>(buffer.data()), buffer.size());
     if (written == PROS_ERR) {
         return std::unexpected(strerror(errno));
     }
     if (written != buffer.size()) {
         return std::unexpected("not all bytes were written");
     }
-    return std::monostate {};
+	return {};
 }
 ```
 
@@ -90,12 +86,8 @@ async fn main(p: Peripherals) {
 ```
 
 ```cpp
-// In C++, custom (user-made) transports are not allowed to be destructed.
-// This means they cannot be block-scope.
-SmartPortTransport transport(pros::Serial(1, 921600));
-
 void initialize() {
-	v5gdb::install(transport);
+	v5gdb::install(SmartPortTransport(pros::Serial(1, 921600)));
 }
 ```
 
