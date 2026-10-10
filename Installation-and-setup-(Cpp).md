@@ -4,26 +4,24 @@ This chapter discusses how to add v5gdb to a C++ project using PROS.
 > By default, PROS uses the `.bss` section as the stack. This will corrupt v5gdb's memory. Until they [fix this](https://github.com/purduesigbots/pros/pull/785),
 > you must edit the PROS linker script to set a dedicated stack.
 >
-> Here is an example modification to `v5.ld` that may work for you:
+> Append the following code to the `v5.ld` file in your PROS project before using v5gdb:
 >
-> ```diff
->  ENTRY(vexStartup)
->
-> + SECTIONS {
-> +     .stack (NOLOAD) : {
-> +        . = ALIGN(16);
-> +        __stack_start = .;
-> +        . = ORIGIN(HEAP);
-> +        __stack = .;
-> +        __stack_end = .;
-> +     } > RAM
-> + } INSERT AFTER .bss;
+> ```ld
+> SECTIONS {
+>     .stack (NOLOAD) : {
+>        . = ALIGN(16);
+>        __stack_start = .;
+>        . = ORIGIN(HEAP);
+>        __stack = .;
+>        __stack_end = .;
+>     } > RAM
+> } INSERT AFTER .bss;
 > ```
 
 
-## Building v5gdb
+## Installing v5gdb
 
-You will need to separately compile the v5gdb library before you can use it in your C++ project. v5gdb is a Rust project, so you'll need to install Rust as well as these system dependencies:
+You will need to separately compile the v5gdb command line tool before you can use it in your C++ project. v5gdb is a Rust project, so you'll need to install Rust as well as these system dependencies:
 
 | Platform                                     | What to install                                                |
 |----------------------------------------------|--------------------------------------------------------|
@@ -33,21 +31,18 @@ You will need to separately compile the v5gdb library before you can use it in y
 | Windows | Install [Rust](https://rustup.rs) and [Visual Studio](https://rust-lang.github.io/rustup/installation/windows-msvc.html#msvc-prerequisites)                  |
 | (Other)                                      | Let us know what works for you                         |
 
-Additionally, install the `v5gdb` command line interface using the command below. This is a support program that helps GDB connect to your VEX V5 brain.
+Now install the `v5gdb` command line interface using the command below. This is a support program that helps GDB connect to your VEX V5 brain.
 
 ```
 cargo install --git=https://github.com/vexide/v5gdb v5gdb-cli
 ```
 
-Now, clone the v5gdb repository and build the library for inclusion in your C++ program:
+Next, add the v5gdb library to your PROS project by running these commands:
 
 ```
-git clone https://github.com/vexide/v5gdb
-cd v5gdb
-cargo xtask build pros --release
+pros c add-depot v5gdb https://raw.githubusercontent.com/vexide/v5gdb/depot/preview.json
+pros c apply v5gdb
 ```
-
-After building, follow the displayed instructions to register v5gdb with PROS and add it to your project.
 
 ## Project setup
 
@@ -102,25 +97,21 @@ pros mu
 
 When your program reaches the breakpoint, it will pause execution. At this point, you can now view the debug console by running the `v5gdb` command in your terminal.
 
-You will need to specify the path name of the executable ELF file you are running on the V5. Generally, this path is of the form:
-
-- `./bin/hot.package.elf` and `./bin/cold.package.elf`,
-- or `./bin/monolith.elf`.
-
 ```shell
-$ v5gdb ./bin/hot.package.elf ./bin/cold.package.elf
+$ v5gdb
 
 GNU gdb (GDB) 16.3
 Copyright (C) 2024 Free Software Foundation, Inc.
 Reading symbols from ./bin/hot.package.elf...
 add symbol table from file "./bin/cold.package.elf"
-(y or n) y
 Reading symbols from ./bin/cold.package.elf...
 Remote debugging using :35537
 initialize () at src/main.cpp:19
 19              printf("Hello world\n");
 (gdb)
 ```
+
+You may now use GDB to debug your program: for example type "continue" to resume execution, or press Ctrl-C to pause the program.
 
 > [!TIP]
 > You cannot run `v5gdb` at the same time as commands like `pros`, `cargo v5`, or `vexcom`.
