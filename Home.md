@@ -6,9 +6,9 @@ v5gdb is alpha software, so details are subject to change. Currently, v5gdb only
 
 ## Getting Started
 
-If you're new to v5gdb, please read our [installation and setup guide for Rust projects](Installation-and-setup-(Rust)).
+If you're new to v5gdb and use the vexide framework (Rust), please read our [installation and setup guide for Rust projects](Installation-and-setup-(Rust)).
 
-If you use the PROS framework, there's an [installation and setup guide for C++ (PROS) projects](Installation-and-setup-(Cpp)) too.
+If you use the PROS framework (C++), there's an [installation and setup guide for C++ (PROS) projects](Installation-and-setup-(Cpp)) too.
 
 Here are some common GDB commands you may find helpful:
 
