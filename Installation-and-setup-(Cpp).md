@@ -49,10 +49,10 @@ pros c apply v5gdb
 To enable debugging support, add the following lines to your `initialize` function, preferably near the beginning
 
 ```cpp
-#include "v5gdb.h"
+#include "v5gdb/v5gdb.h"
 
 void initialize() {
-	v5gdb::install();
+    v5gdb::install();
     // ...rest...
 }
 ```
@@ -76,10 +76,10 @@ Install GDB using one of the following commands:
 To enter the debug console, place a manual breakpoint somewhere in your code. This is the only breakpoint you will have to place at build-time.
 
 ```cpp
-#include "v5gdb.h"
+#include "v5gdb/v5gdb.h"
 
 void initialize() {
-	v5gdb::install();
+    v5gdb::install();
 
     // ...setup...
 
