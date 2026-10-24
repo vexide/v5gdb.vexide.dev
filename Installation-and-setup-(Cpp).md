@@ -21,28 +21,32 @@ This chapter discusses how to add v5gdb to a C++ project using PROS.
 
 ## Installing v5gdb
 
-You will need to separately compile the v5gdb command line tool before you can use it in your C++ project. v5gdb is a Rust project, so you'll need to install Rust as well as these system dependencies:
-
-| Platform                                     | What to install                                                |
-|----------------------------------------------|--------------------------------------------------------|
-| macOS                                        | Install [Rust](https://rustup.rs) and `xcode-select --install`                                     |
-| Ubuntu                                       | Install [Rust](https://rustup.rs) and `apt install gcc pkg-config libudev-dev` |
-| Fedora                                       | Install [Rust](https://rustup.rs) and `dnf install gcc systemd-devel`                    |
-| Windows | Install [Rust](https://rustup.rs) and [Visual Studio](https://rust-lang.github.io/rustup/installation/windows-msvc.html#msvc-prerequisites)                  |
-| (Other)                                      | Let us know what works for you                         |
-
-Now install the `v5gdb` command line interface using the command below. This is a support program that helps GDB connect to your VEX V5 brain.
-
-```
-cargo install --git=https://github.com/vexide/v5gdb v5gdb-cli
-```
-
-Next, add the v5gdb library to your PROS project by running these commands:
+Start by adding the v5gdb support library to your PROS project by running these commands:
 
 ```
 pros c add-depot v5gdb https://raw.githubusercontent.com/vexide/v5gdb/depot/preview.json
 pros c apply v5gdb
 ```
+
+You will also need to install the `v5gdb` command on your computer using one of the commands below. This is a support program that helps GDB running on your computer connect to your VEX V5 brain.
+
+#### Shell script (macOS/Linux)
+
+```sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/vexide/v5gdb/releases/download/v0.1.0-beta.1/v5gdb-cli-installer.sh | sh
+```
+
+#### PowerShell script (Windows)
+
+```sh
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/vexide/v5gdb/releases/download/v0.1.0-beta.1/v5gdb-cli-installer.ps1 | iex"
+```
+
+#### Other
+
+- Cargo: `cargo install v5gdb-cli@0.1.0-beta.1`
+- Cargo Binstall: `cargo binstall v5gdb-cli@0.1.0-beta.1`
+- View the [Releases](https://github.com/vexide/v5gdb/releases) page for detailed install instructions and manual downloads.
 
 ## Project setup
 
@@ -57,49 +61,18 @@ void initialize() {
 }
 ```
 
-It's okay to install a debugger even if you aren't sure whether you'll be using v5gdb - the debugger's features only activate when you first hit a breakpoint.
-
 ### Debugger setup
 
-Install GDB using one of the following commands:
-
-| Platform                                     | Command                                                |
-|----------------------------------------------|--------------------------------------------------------|
-| macOS                                        | `brew install gdb`                                     |
-| Ubuntu                                       | `apt install gdb-multiarch` |
-| Fedora                                       | `dnf install gdb`                    |
-| Windows, via [msys2](https://www.msys2.org/) | `pacman -S mingw-w64-ucrt-x86_64-gdb`                  |
-| (Other)                                      | Let us know what works for you                         |
-
-## Usage
-
-To enter the debug console, place a manual breakpoint somewhere in your code. This is the only breakpoint you will have to place at build-time.
-
-```cpp
-#include "v5gdb/v5gdb.h"
-
-void initialize() {
-    v5gdb::install();
-
-    // ...setup...
-
-    v5gdb::breakpoint();
-
-    // ...rest...
-}
-```
-
-Upload your program:
+Upload your program, then start it:
 
 ```
 pros mu
 ```
 
-When your program reaches the breakpoint, it will pause execution. At this point, you can now view the debug console by running the `v5gdb` command in your terminal.
+At this point, you can now view the debug console by running the `v5gdb` command in the PROS Integrated Terminal.
 
 ```shell
 $ v5gdb
-
 GNU gdb (GDB) 16.3
 Copyright (C) 2024 Free Software Foundation, Inc.
 Reading symbols from ./bin/hot.package.elf...
