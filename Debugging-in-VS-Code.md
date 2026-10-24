@@ -50,11 +50,16 @@ Create the following launch configuration in `.vscode/launch.json`:
       "preLaunchTask": "v5gdb server",
       "setupCommands": [
         { "text": "-enable-pretty-printing", "ignoreFailures": true },
+        { "text": "mem 0x100000 0x2c00000 ro cache" },
+        { "text": "mem 0x2c00000 0x8000000 rw cache" },
+        { "text": "set dcache line-size 1024" },
         { "text": "add-symbol-file ${workspaceFolder}/bin/cold.package.elf", "ignoreFailures": true }
       ]
     }
   ]
 }
 ```
+
+The `mem` and `set dcache` commands make reading memory faster. See [TCP Server mode](Command‐line-interface#--tcp-tcp-server-mode) for details.
 
 Start the program as normal, then press F5 to start debugging it.

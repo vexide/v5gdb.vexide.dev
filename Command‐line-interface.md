@@ -39,6 +39,24 @@ Remote debugging using :35537
 (gdb)
 ```
 
+When v5gdb starts GDB itself, it runs a few setup commands before connecting that help improve the performance of memory reads. In TCP Server mode, we recommend running these commands yourself (before `target remote`):
+
+```
+mem 0x100000 0x2c00000 ro cache
+mem 0x2c00000 0x8000000 rw cache
+set dcache line-size 1024
+```
+
+For example:
+
+```sh
+gdb -ex "mem 0x100000 0x2c00000 ro cache" \
+    -ex "mem 0x2c00000 0x8000000 rw cache" \
+    -ex "set dcache line-size 1024" \
+    -ex "target remote :35537" \
+    bin/monolith.elf
+```
+
 The above example just uses GDB like normal, but TCP Server mode can be useful for integrating v5gdb with an IDE or code editor to set up graphical debugging.
 
 In TCP Server mode, logs and other serial output from the program you are debugging will appear under the `v5gdb` command instead of being interleaved with your GDB session.
