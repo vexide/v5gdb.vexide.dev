@@ -36,4 +36,4 @@ Here are some common commands you may find helpful when using GDB in the termina
 
 ## Support
 
-If you have questions about v5gdb, please send us feedback in our [discord server](https://discord.gg/d4uazRf2Nh).
+If you have questions about v5gdb, please don't hesitate to let us know in our [Discord server](https://discord.gg/d4uazRf2Nh). We are happy to help with any issues!
