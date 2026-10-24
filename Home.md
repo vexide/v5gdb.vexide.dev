@@ -2,19 +2,17 @@ Welcome to the v5gdb user manual! This guide will help you set up a debugger for
 
 ## Disclaimer
 
-v5gdb is alpha software, so details are subject to change. Currently, v5gdb only supports Rust (vexide) and C++ (PROS) programs.
-
-The VEXcode framework is not supported at this time.
+Currently, v5gdb supports [vexide](https://vexide.dev) (Rust) and [PROS](https://pros.cs.purdue.edu) (C++) programs. The VEXcode framework is not supported at this time.
 
 ## Getting Started
 
-If you're new to v5gdb and use the vexide framework (Rust), please read our [installation and setup guide for Rust projects](Installation-and-setup-(Rust)).
+If you use the **vexide framework** (Rust), please read our [installation and setup guide for Rust projects](Installation-and-setup-(Rust)).
 
-If you use the PROS framework (C++), there's an [installation and setup guide for C++ (PROS) projects](Installation-and-setup-(Cpp)) too.
+If you use the **PROS framework** (C++), please read our [installation and setup guide for C++ (PROS) projects](Installation-and-setup-(Cpp)).
 
 Once you've set up v5gdb in your project, you can optionally configure it to [connect with VS Code](Debugging-in-VS-Code).
 
-If you decide to use GDB in the terminal, here are some common commands you may find helpful:
+Here are some common commands you may find helpful when using GDB in the terminal:
 
 - `layout src` will show you what code is currently running. After running the above command, `focus cmd` will let you use the up and down arrow keys to quickly select a previous command.
 - `break fib` will set a breakpoint on a function named "fib", and `break main.rs:15` will put a breakpoint on line 15 of `main.rs`.
