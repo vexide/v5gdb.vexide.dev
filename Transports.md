@@ -11,37 +11,34 @@ This transport method encodes serial output using the following protocol:
 - Data is organized into arbitrarily-sized packets that are COBS-encoded.
 - The first byte of each packet is the channel identifier.
   - The byte `'d'` indicates that the packet contains debugger protocol data.
+  - The byte `'l'` indicates that the packet contains UTF-8 debugger logs.
   - The byte `'u'` indicates that the packet contains user serial data.
 - The remaining bytes contain the packet body.
 - Encoded packets are never larger than 2048 bytes.
-- Invalid packets, or packets with an unknown channel ID, are considered unencoded user serial data.
+- Invalid packets, or packets with an unknown channel ID, are treated as user serial data.
 
-The user serial data in the body of a packet is left completely unprocessed, so it might be doubly-COBS-encoded if the framework you are using is already COBS-encoding user serial data.
+The user serial data in the body of a packet is left completely unprocessed by `StdioTransport`, so it might be doubly-COBS-encoded if the framework you are using is already COBS-encoding user serial data. The `v5gdb` command-line tool will automatically detect this and decode user serial data as needed (this behavior can be configured with the `--user-io` flag).
 
 At this time, PC-to-brain data is not COBS-encoded. All data sent to the brain is assumed to be part of the debugger channel.
 
-This repository contains the `v5gdb` command line tool (in ./cli/) which implements this protocol.
+This repository contains the `v5gdb` command-line tool (in ./cli/) which implements this protocol.
 
 ## Custom Transport
 
-You can create and use a custom transport method by implementing the `Connection`/`ConnectionExt` traits from the `gdbstub` crate (Rust) or by sub-classing `v5gdb::Transport` (C++).
+You can create and use a custom transport method by implementing the `v5gdb::transport::Transport` trait (Rust) or by sub-classing `v5gdb::Transport` (C++).
 
 ```rs
+use v5gdb::transport::*;
+
 pub struct SmartPortTransport {
     serial: SerialPort,
 }
 
-impl SmartPortTransport {
-    pub fn new(mut serial: SerialPort) -> Self {
-        Self { serial }
+impl Transport for SmartPortTransport {
+    fn write_all(&mut self, buf: &[u8]) -> Result<(), TransportError> {
+        self.serial.write_all(buf).map_err(|_| "i/o error".into())
     }
-}
 
-impl Connection for SmartPortTransport {
-    type Error = TransportError;
-    // ...
-}
-impl ConnectionExt for SmartPortTransport {
     // ...
 }
 ```
@@ -81,13 +78,13 @@ Then pass it to the debugger when setting it up.
 #[vexide::main]
 async fn main(p: Peripherals) {
     let serial = SerialPort::open(p.port_1, 921600).await;
-    v5gdb::install(V5Debugger::new(SmartPortTransport::new(serial)));
+    v5gdb::install(V5Debugger::new(SmartPortTransport { serial }));
 }
 ```
 
 ```cpp
 void initialize() {
-	v5gdb::install(SmartPortTransport(pros::Serial(1, 921600)));
+	v5gdb::install({}, SmartPortTransport(pros::Serial(1, 921600)));
 }
 ```
 
