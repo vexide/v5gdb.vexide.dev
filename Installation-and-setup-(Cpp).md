@@ -50,7 +50,7 @@ powershell -ExecutionPolicy Bypass -c "irm https://github.com/vexide/v5gdb/relea
 
 ## Project setup
 
-To enable debugging support, add the following lines to your `initialize` function, preferably near the beginning
+To enable debugging support, add the following line to your `initialize` function, preferably near the beginning.
 
 ```cpp
 #include "v5gdb/v5gdb.h"
