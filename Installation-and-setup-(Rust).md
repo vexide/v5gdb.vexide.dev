@@ -38,7 +38,7 @@ Please install GDB using one of the following commands:
 | Windows, via [msys2](https://www.msys2.org/) | `pacman -S mingw-w64-ucrt-x86_64-gdb`                  |
 | (Other)                                      | Let us know what works for you                         |
 
-Additionally, install the `v5gdb` command line tool. This is a support program that helps GDB connect to your VEX V5 brain.
+You will also need to install the `v5gdb` command on your computer using one of the commands below. This is a support program that helps GDB running on your computer connect to your VEX V5 brain.
 
 #### Shell script (macOS/Linux)
 
