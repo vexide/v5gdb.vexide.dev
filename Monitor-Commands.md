@@ -88,6 +88,6 @@ Lists the details of all FreeRTOS tasks, including:
 * Name: The task's name, if configured.
 * State: The scheduling state of the task (Blocked, Deleted, Ready, Running, Suspended, or Unknown).
 * Priority: The scheduling priority of the task.
-* Stack Remaining: The stack high-water mark, formatted as the number of bytes in the task's stack which have never been used.
+* Stack Remaining: The stack high-water mark, formatted as the number of words (i.e. 4-byte chunks) in the task's stack which have never been used.
 
 You can also view different information about the active tasks by using GDB's builtin `info threads` command.
