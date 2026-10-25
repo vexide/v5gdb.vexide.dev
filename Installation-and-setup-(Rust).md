@@ -14,11 +14,11 @@ cargo add v5gdb
 To enable debugging support, add the following line somewhere in your program, preferably near the beginning.
 
 ```rs
-use v5gdb::{debugger::V5Debugger, transport::StdioTransport};
+use v5gdb::prelude::*;
 
 #[vexide::main]
 async fn main(peripherals: Peripherals) {
-    v5gdb::install(V5Debugger::new(StdioTransport::new()));
+    v5gdb::install(V5Debugger::stdio());
 
     // ...rest...
 }
