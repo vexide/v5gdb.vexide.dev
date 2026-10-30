@@ -87,4 +87,4 @@ initialize () at src/main.cpp:19
 You may now use GDB to debug your program: for instance, type "continue" to resume execution, or press Ctrl-C to pause the program.
 
 > [!TIP]
-> You cannot run `v5gdb` at the same time as commands like `pros`, `cargo v5`, or `vexcom`.
+> Make sure to quit other commands like `pros`, `cargo v5`, or `vexcom` before starting `v5gdb`.
