@@ -84,7 +84,7 @@ Remote debugging using :35537
 ```
 
 > [!TIP]
-> You cannot run `v5gdb` at the same time as commands like `pros`, `cargo v5`, or `vexcom`.
+> Make sure to quit other commands like `pros`, `cargo v5`, or `vexcom` before starting `v5gdb`.
 
 ## Considerations
 
