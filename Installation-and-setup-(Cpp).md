@@ -33,19 +33,19 @@ You will also need to install the `v5gdb` command on your computer using one of 
 #### Shell script (macOS/Linux)
 
 ```sh
-curl --proto '=https' --tlsv1.2 -LsSf https://github.com/vexide/v5gdb/releases/download/v0.1.0-beta.1/v5gdb-cli-installer.sh | sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/vexide/v5gdb/releases/download/v0.1.0-beta.2/v5gdb-cli-installer.sh | sh
 ```
 
 #### PowerShell script (Windows)
 
 ```sh
-powershell -ExecutionPolicy Bypass -c "irm https://github.com/vexide/v5gdb/releases/download/v0.1.0-beta.1/v5gdb-cli-installer.ps1 | iex"
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/vexide/v5gdb/releases/download/v0.1.0-beta.2/v5gdb-cli-installer.ps1 | iex"
 ```
 
 #### Other
 
-- Cargo: `cargo install v5gdb-cli@0.1.0-beta.1`
-- Cargo Binstall: `cargo binstall v5gdb-cli@0.1.0-beta.1`
+- Cargo: `cargo install v5gdb-cli@0.1.0-beta.2`
+- Cargo Binstall: `cargo binstall v5gdb-cli@0.1.0-beta.2`
 - View the [Releases](https://github.com/vexide/v5gdb/releases) page for detailed install instructions and manual downloads.
 
 ## Project setup
