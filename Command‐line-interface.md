@@ -130,7 +130,7 @@ To debug more than one ELF file (e.g. PROS's `hot.package.elf` and `cold.package
 
 #### Compatibility
 
-LLDB can't call functions in expressions because it disables code execution on bare-metal targets. Reading variables and simple expressions like `x * 2` work, though.
+LLDB can't call functions in expressions because it disables remote code execution on bare-metal targets. Reading variables and simple expressions like `x * 2` work, though.
 
 ### `--no-discover-elf` (ELF auto-discovery)
 
