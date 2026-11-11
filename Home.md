@@ -12,6 +12,8 @@ If you use the **PROS framework** (C++), please read our [installation and setup
 
 Once you've set up v5gdb in your project, you can optionally configure it to [connect with VS Code](Debugging-in-VS-Code).
 
+---
+
 Here are some common commands you may find helpful when using GDB in the terminal:
 
 - `layout src` will show you what code is currently running. After running the above command, `focus cmd` will let you use the up and down arrow keys to quickly select a previous command.
