@@ -3,7 +3,7 @@ This chapter discusses how to add v5gdb to a C++ project using PROS.
 > [!IMPORTANT]
 > v5gdb is compatible with PROS v4.2.3 or later.
 >
-> (At the time of writing, this is a very recent release, so you *actually check* that you are using it!)
+> (At the time of writing, this is a very recent release, so *actually check* that you are using it!)
 
 
 ## Installing v5gdb
