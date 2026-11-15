@@ -2,7 +2,7 @@ This chapter will provide an example configuration for debugging PROS programs f
 
 <img width="500" alt="SCR-20261010-ttvc" src="https://github.com/user-attachments/assets/c5a7c197-2c90-4f5e-a4d7-48248623d581" />
 
-Start by installing the Microsoft C/C++ extension. Then add the following to `.vscode/tasks.json`:
+Start by installing the Microsoft C/C++ extension. Then add the following to `.vscode/tasks.json` in your project folder. Create the `.vscode` folder and that file if they don't exist yet. If you already have a `tasks.json`, add the new task to it instead of replacing the file.
 
 ```json
 {
@@ -60,6 +60,6 @@ Create the following launch configuration in `.vscode/launch.json`:
 }
 ```
 
-The `mem` and `set dcache` commands make reading memory faster. See [TCP Server mode](Command‐line-interface#--tcp-tcp-server-mode) for details.
+The `mem` and `set dcache` commands make reading memory faster. See [TCP Server mode](Command‐line-interface#--tcp-addr-tcp-server-mode) for details.
 
 Start the program as normal, then press F5 to start debugging it.
