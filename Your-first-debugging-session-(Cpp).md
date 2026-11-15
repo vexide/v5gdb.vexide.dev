@@ -78,7 +78,7 @@ right = <optimized out>
 $1 = 87
 ```
 
-`left` and `right` haven't been set yet because line 16 hasn't run, so they might show as `<optimized out>` fro you. This means the compiler didn't keep track of them at this point. See [Considerations](Installation-and-setup-(Cpp)#considerations) for more information about that.
+`left` and `right` haven't been set yet because line 16 hasn't run, so they might show as `<optimized out>` for you. This means the compiler didn't keep track of them at this point. See [Considerations](Installation-and-setup-(Cpp)#considerations) for more information about that.
 
 ## 4. Step through the code
 
