@@ -1,3 +1,5 @@
+# Transports
+
 This chapter discusses the options you have for communicating with the debugger running on the brain.
 
 When you use GDB to debug a V5 brain, it has to connect to the *v5gdb debug server* (that's what this project is) to get info about what the brain is doing, command a single-step/resume, or manage breakpoints. The method that GDB uses to communicate with the debug server is called a transport. You have the option of either using one of v5gdb's builtin transports or making your own.

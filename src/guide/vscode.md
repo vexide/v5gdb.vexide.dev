@@ -1,3 +1,5 @@
+# Debugging in VS Code
+
 This chapter will provide an example configuration for debugging PROS programs from VS Code.
 
 <img width="500" alt="SCR-20261010-ttvc" src="https://github.com/user-attachments/assets/c5a7c197-2c90-4f5e-a4d7-48248623d581" />
@@ -60,6 +62,6 @@ Create the following launch configuration in `.vscode/launch.json`:
 }
 ```
 
-The `mem` and `set dcache` commands make reading memory faster. See [TCP Server mode](Command‐line-interface#--tcp-addr-tcp-server-mode) for details.
+The `mem` and `set dcache` commands make reading memory faster. See [TCP Server mode](../reference/cli.md#--tcp-addr-tcp-server-mode) for details.
 
 Start the program as normal, then press F5 to start debugging it.

@@ -1,3 +1,5 @@
+# Installation and setup (Rust)
+
 This chapter discusses how to add v5gdb to your existing Rust project, assuming you use the vexide runtime.
 
 > [!IMPORTANT]

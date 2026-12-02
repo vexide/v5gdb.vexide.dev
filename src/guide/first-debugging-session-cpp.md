@@ -1,4 +1,6 @@
-This page walks through a short debugging session with a PROS program. It assumes you've finished [Installation and setup (C++)](Installation-and-setup-(Cpp)).
+# Your first debugging session (C++)
+
+This page walks through a short debugging session with a PROS program. It assumes you've finished [Installation and setup (C++)](installation-cpp.md).
 
 ## What a debugger does
 
@@ -78,7 +80,7 @@ right = <optimized out>
 $1 = 87
 ```
 
-`left` and `right` haven't been set yet because line 16 hasn't run, so they might show as `<optimized out>` for you. This means the compiler didn't keep track of them at this point. See [Considerations](Installation-and-setup-(Cpp)#considerations) for more information about that.
+`left` and `right` haven't been set yet because line 16 hasn't run, so they might show as `<optimized out>` for you. This means the compiler didn't keep track of them at this point. See [Considerations](installation-cpp.md#considerations) for more information about that.
 
 ## 4. Step through the code
 
@@ -102,7 +104,7 @@ You can use v5gdb to test autonomous code without a field controller or competit
 (gdb) continue
 ```
 
-Use `monitor comp real` to go back to the real competition state. See [Monitor Commands](Monitor-Commands) for more robot commands, such as `monitor devices` and `monitor battery`.
+Use `monitor comp real` to go back to the real competition state. See [Monitor Commands](../reference/monitor-commands.md) for more robot commands, such as `monitor devices` and `monitor battery`.
 
 ## 6. Finish up
 
@@ -112,4 +114,4 @@ Use `monitor comp real` to go back to the real competition state. See [Monitor C
 
 ## More commands
 
-The [Home](Home) page has a "cheat sheet" of commonly used GDB commands.
+The [Home](../index.md) page has a "cheat sheet" of commonly used GDB commands.

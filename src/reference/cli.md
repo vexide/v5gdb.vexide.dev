@@ -1,3 +1,5 @@
+# Command-line interface
+
 v5gdb has a command line interface that can debug your V5 brain over a USB connection. It's intended for use with the `StdioTransport`; if you make a custom transport, you will have to make your own alternative.
 
 ## Usage

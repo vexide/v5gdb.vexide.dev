@@ -1,3 +1,5 @@
+# v5gdb User Manual
+
 Welcome to the v5gdb user manual! This guide will help you set up a debugger for your VEX V5 project.
 
 ## Supported frameworks
@@ -6,13 +8,13 @@ Currently, v5gdb supports [vexide](https://vexide.dev) (Rust) and [PROS](https:/
 
 ## Getting Started
 
-If you use the **vexide framework** (Rust), please read our [installation and setup guide for Rust projects](Installation-and-setup-(Rust)).
+If you use the **vexide framework** (Rust), please read our [installation and setup guide for Rust projects](guide/installation-rust.md).
 
-If you use the **PROS framework** (C++), please read our [installation and setup guide for C++ (PROS) projects](Installation-and-setup-(Cpp)).
+If you use the **PROS framework** (C++), please read our [installation and setup guide for C++ (PROS) projects](guide/installation-cpp.md).
 
-If you haven't used a debugger before, follow [Your first debugging session (C++)](Your-first-debugging-session-(Cpp)) next. And once you've set up v5gdb in your project, you can optionally configure it to [connect with VS Code](Debugging-in-VS-Code).
+If you haven't used a debugger before, follow [Your first debugging session (C++)](guide/first-debugging-session-cpp.md) next. And once you've set up v5gdb in your project, you can optionally configure it to [connect with VS Code](guide/vscode.md).
 
-If something isn't working, see [Troubleshooting](Troubleshooting).
+If something isn't working, see [Troubleshooting](guide/troubleshooting.md).
 
 ---
 
@@ -40,12 +42,8 @@ Here are some common commands you may find helpful when using GDB in the termina
 
 Reading these wiki pages is optional, and most users won't need them.
 
-- [Command-line interface](Command‐line-interface): all `v5gdb` command-line flags and options.
-- [Transports](Transports): how v5gdb talks to your computer, and how to use a different connection than USB.
-
-## Internal documentation
-
-[Click here to view the documentation for v5gdb contributors.](https://internals.vexide.dev/technical/debugger)
+- [Command-line interface](reference/cli.md): all `v5gdb` command-line flags and options.
+- [Transports](reference/transports.md): how v5gdb talks to your computer, and how to use a different connection than USB.
 
 ## Support
 

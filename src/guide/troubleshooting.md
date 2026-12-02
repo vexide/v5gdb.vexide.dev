@@ -1,3 +1,5 @@
+# Troubleshooting
+
 This page lists common problems and how to fix them. If yours isn't here, ask in our [Discord server](https://discord.gg/d4uazRf2Nh).
 
 ## `v5gdb` is not recognized / command not found
@@ -34,7 +36,7 @@ v5gdb needs GDB to be installed. It looks for these, in order:
 4. `gdb-multiarch`
 5. `gdb`
 
-If you use PROS through VS Code, make sure the extension has finished installing its toolchain. Otherwise, see the GDB installation instructions in the [Rust setup guide](Installation-and-setup-(Rust)#debugger-setup), or tell v5gdb which GDB program to use with [`--client`](Command‐line-interface#-c-client---client-client--debugger-client).
+If you use PROS through VS Code, make sure the extension has finished installing its toolchain. Otherwise, see the GDB installation instructions in the [Rust setup guide](installation-rust.md#debugger-setup), or tell v5gdb which GDB program to use with [`--client`](../reference/cli.md#-c-client---client-client--debugger-client).
 
 ## GDB starts, but my program never stops at breakpoints
 
@@ -51,11 +53,11 @@ If you use PROS through VS Code, make sure the extension has finished installing
 
 ## Variables are `<optimized out>`, or stepping skips lines
 
-The compiler rearranged or removed some code to make your program faster. This is normal when optimizations are on. Try setting a breakpoint on a later line where the variable is used, instead of stepping. For Rust, debug without `--release` (see [Considerations](Installation-and-setup-(Rust)#considerations)).
+The compiler rearranged or removed some code to make your program faster. This is normal when optimizations are on. Try setting a breakpoint on a later line where the variable is used, instead of stepping. For Rust, debug without `--release` (see [Considerations](installation-rust.md#considerations)).
 
 ## My `printf` output looks garbled
 
-PROS encodes program output in a special format. v5gdb normally detects this in PROS projects, but if you run `v5gdb` from outside your project folder, it might not. Run it from your project folder, or pass `--user-io pros`. See [`--user-io`](Command‐line-interface#--user-io-mode-user-io-packet-format).
+PROS encodes program output in a special format. v5gdb normally detects this in PROS projects, but if you run `v5gdb` from outside your project folder, it might not. Run it from your project folder, or pass `--user-io pros`. See [`--user-io`](../reference/cli.md#--user-io-mode-user-io-packet-format).
 
 ## The robot keeps moving while paused
 

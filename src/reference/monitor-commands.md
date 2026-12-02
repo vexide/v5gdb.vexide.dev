@@ -1,3 +1,5 @@
+# Monitor commands
+
 v5gdb includes some extensions to GDB that allow you to control some unique aspects of the V5 brain. These extensions are accessible as subcommands of the "monitor" command (which can be typed as "mon" for short). For example, to view all connected devices, you could run `monitor devices`.
 
 ## Utility

@@ -1,3 +1,5 @@
+# Installation and setup (C++)
+
 This chapter discusses how to add v5gdb to a C++ project using PROS.
 
 > [!IMPORTANT]
@@ -104,6 +106,6 @@ PROS compiles your program with optimizations turned on. This makes the debugger
 
 ## Next steps
 
-- New to debuggers? Follow [Your first debugging session (C++)](Your-first-debugging-session-(Cpp)).
-- Prefer clicking to typing commands? Set up [Debugging in VS Code](Debugging-in-VS-Code).
-- Something not working? See [Troubleshooting](Troubleshooting).
+- New to debuggers? Follow [Your first debugging session (C++)](first-debugging-session-cpp.md).
+- Prefer clicking to typing commands? Set up [Debugging in VS Code](vscode.md).
+- Something not working? See [Troubleshooting](troubleshooting.md).
