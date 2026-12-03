@@ -21,7 +21,8 @@ v5gdb runs directly on your V5 brain and connects to [GDB](https://en.wikipedia.
 
 v5gdb supports [vexide](https://vexide.dev) (Rust) and [PROS](https://pros.cs.purdue.edu) (C++) programs. The VEXcode framework is not supported at this time.
 
-Adding v5gdb to your program is just one line of code:
+For both frameworks, it's easy to set up v5gdb. You'll only need to add one line of code to your
+program, and your existing code won't need to be changed.
 
 ```rs
 // vexide
