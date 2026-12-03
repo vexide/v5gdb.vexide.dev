@@ -1,11 +1,11 @@
 [book]
-title = "v5gdb User Manual"
+title = "v5gdb: VEX V5 Debugger"
 language = "en"
 authors = ["Lewis McClelland"]
-description = "The setup, configuration, and usage guide for the VEX V5 debugger."
+description = "User manual for v5gdb, a debugger for VEX V5 robots running vexide or PROS programs."
 
 [output.html]
-git-repository-url = "https://github.com/vexide/v5gdb.vexide.dev"
+git-repository-url = "https://github.com/vexide/v5gdb"
 edit-url-template = "https://github.com/vexide/v5gdb.vexide.dev/edit/main/{path}"
 cname = "v5gdb.vexide.dev"
 site-url = "/"

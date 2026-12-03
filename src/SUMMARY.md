@@ -13,6 +13,7 @@
 # Reference guide
 
 - [Command-line interface](reference/cli.md)
+- [Common GDB commands](reference/gdb-commands.md)
 - [Monitor commands](reference/monitor-commands.md)
 - [Transports](reference/transports.md)
 - [Internals](reference/internals.md)
