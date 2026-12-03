@@ -6,6 +6,25 @@ v5gdb runs directly on your V5 brain and connects to [GDB](https://en.wikipedia.
 
 ![v5gdb running in VS Code](assets/debugging_vscode.png)
 
+## Getting Started
+
+Choose your language and framework to get started:
+
+<div class="framework-picker">
+  <a href="guide/installation-rust.html">
+    <img src="assets/vexide.svg" alt="vexide logo">
+    <span><strong>vexide</strong>Installation and setup for Rust projects</span>
+  </a>
+  <a href="guide/installation-cpp.html">
+    <span class="pros-logo" role="img" aria-label="PROS logo"></span>
+    <span><strong>PROS</strong>Installation and setup for C++ projects</span>
+  </a>
+</div>
+
+If you haven't used a debugger before, read [Your first debugging session (C++)](guide/first-debugging-session-cpp.md) for a tutorial. Once you've set up v5gdb in your project, you can optionally configure it to [connect with VS Code](guide/vscode.md). You may also find this [list of common GDB commands](reference/gdb-commands.md) to be a useful reference while you get used to debugging in the terminal.
+
+If something isn't working, see [Troubleshooting](guide/troubleshooting.md).
+
 ## Features
 
 - Set breakpoints and step through your code line by line.
@@ -33,16 +52,6 @@ v5gdb::install(V5Debugger::stdio().stop_motors_on_break(true));
 // PROS
 v5gdb::install({.stop_motors_on_break = true});
 ```
-
-## Getting started
-
-If you use the **vexide framework** (Rust), read the [installation and setup guide for Rust projects](guide/installation-rust.md).
-
-If you use the **PROS framework** (C++), read the [installation and setup guide for C++ (PROS) projects](guide/installation-cpp.md).
-
-If you haven't used a debugger before, read [Your first debugging session (C++)](guide/first-debugging-session-cpp.md) for a tutorial. Once you've set up v5gdb in your project, you can optionally configure it to [connect with VS Code](guide/vscode.md). You may also find this [list of common GDB commands](reference/gdb-commands.md) to be a useful reference while you get used to debugging in the terminal.
-
-If something isn't working, see [Troubleshooting](guide/troubleshooting.md).
 
 ## Reference guides
 

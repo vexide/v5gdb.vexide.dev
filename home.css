@@ -1,0 +1,53 @@
+/* Framework picker on the homepage (src/index.md). */
+.content .framework-picker {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1em 0 1.5em;
+    border: 2px solid var(--icons);
+    border-radius: 8px;
+    overflow: hidden;
+    /* Having this gap reveals the bg color between frameworks, which creates a divider */
+    gap: 2px;
+    background-color: var(--icons);
+}
+
+.content .framework-picker a {
+    flex: 1 1 14em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5em;
+    padding: 0.5em 1em;
+    color: var(--fg);
+    background-color: var(--bg);
+    text-decoration: none;
+}
+
+.content .framework-picker a:hover {
+    background-color: var(--theme-hover);
+    text-decoration: none;
+}
+
+.content .framework-picker img,
+.content .framework-picker .pros-logo {
+    width: 5em;
+    height: 5em;
+    object-fit: contain;
+}
+
+/* Masked so the black logo follows the theme's text color. */
+.content .framework-picker .pros-logo {
+    background-color: var(--fg);
+    mask: url("assets/pros.svg") center / contain no-repeat;
+}
+
+.content .framework-picker span:last-child {
+    display: flex;
+    flex-direction: column;
+    font-size: 1em;
+}
+
+.content .framework-picker strong {
+    font-size: 1.3em;
+    line-height: 1.2;
+}
