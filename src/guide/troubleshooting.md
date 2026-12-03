@@ -72,3 +72,15 @@ Pausing the program doesn't stop motors by default. Stop them with `monitor stop
 When v5gdb is running, other programs aren't able to connect to the V5 brain.
 
 Quit `v5gdb` (type `quit`) before uploading, and start it again after the upload.
+
+## General issues with uploading and starting programs
+
+Sometimes VEX V5 frameworks can break in ways that are unrelated to v5gdb, which causes your program to freeze up, crash, or fail to upload at all. Here are some various tactics you can try to hopefully get your code working again:
+
+- PROS and vexide store hidden files on the V5 brain to support their "hot/cold" and "differential" uploading features. These can sometimes get outdated or use up too much storage, causing future uploads to feel slow or break entirely. Fix this by deleting all programs via the V5's settings menu, then re-upload.
+- Some very broken programs can corrupt system state until the next reboot. Try power cycling your V5 brain.
+- Make sure you have the right compiler installed; sometimes frameworks break if you're using one that's too old or new. For example:
+  - Some versions of PROS/liblvgl are incompatible with GCC 15 or later.
+  - vexide is only guaranteed to work with the toolchain in `rust-toolchain.toml`.
+- Make sure you've updated PROS or vexide to the latest version.
+- Try running a simple test program, such as a "Hello world" program, to see if the issue is somewhere in your own code.
